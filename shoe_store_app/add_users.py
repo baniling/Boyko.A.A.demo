@@ -1,0 +1,30 @@
+from models.database import get_connection
+
+conn = get_connection()
+cursor = conn.cursor()
+
+users = [
+    ("Никифорова Весения Николаевна", "94d5ous@gmail.com", "uzWC67", 4),
+    ("Сазонов Руслан Германович", "uth4iz@mail.com", "2L6KZG", 4),
+    ("Одинцов Серафим Артёмович", "yzls62@outlook.com", "JlFRCZ", 4),
+
+    ("Степанов Михаил Артёмович", "1diph5e@tutanota.com", "8ntwUp", 3),
+    ("Ворсин Петр Евгеньевич", "tjde7c@yahoo.com", "YOyhfR", 3),
+    ("Старикова Елена Павловна", "wpmrc3do@tutanota.com", "RSbvHv", 3),
+
+    ("Михайлюк Анна Вячеславовна", "5d4zbu@tutanota.com", "rwVDh9", 2),
+    ("Ситдикова Елена Анатольевна", "ptec8ym@yahoo.com", "LdNyos", 2),
+    ("Ворсин Петр Евгеньевич", "1qz4kw@mail.com", "gynQMT", 2),
+    ("Старикова Елена Павловна", "4np6se@mail.com", "AtnDjr", 2),
+]
+
+for user in users:
+    cursor.execute("""
+    INSERT INTO users(full_name, login, password, role_id)
+    VALUES (?, ?, ?, ?)
+    """, user)
+
+conn.commit()
+conn.close()
+
+print("Пользователи добавлены")
